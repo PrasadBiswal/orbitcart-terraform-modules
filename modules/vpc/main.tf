@@ -86,6 +86,7 @@ resource "aws_subnet" "data" {
 # ---------- NAT ----------
 
 resource "aws_eip" "nat" {
+  #checkov:skip=CKV2_AWS_19:These EIPs belong to NAT gateways (aws_nat_gateway.this), not EC2 instances.
   count  = local.nat_count
   domain = "vpc"
 
